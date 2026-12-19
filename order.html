@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Оформление заявки – Учебный магазин</title>
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js" defer></script>
 </head>
 
 <body>
@@ -34,19 +35,47 @@
 
         <section class="section">
             <h1>Оформление заявки</h1>
-            <form class="order-form" action="#" method="post">
+            <form class="order-form" id="order-form" action="#" method="post" novalidate>
+                <input id="selected-product" name="selected-product" type="hidden">
                 <div class="order-form__field">
-                    <label class="order-form__label" for="name">Имя</label>
-                    <input class="order-form__input" id="name" name="name" type="text" required>
+                    <label class="order-form__label" for="order-name">Имя</label>
+                    <input class="order-form__input" id="order-name" name="name" type="text" minlength="2" autocomplete="given-name" required>
                 </div>
                 <div class="order-form__field">
-                    <label class="order-form__label" for="phone">Телефон</label>
-                    <input class="order-form__input" id="phone" name="phone" type="tel" required>
+                    <label class="order-form__label" for="order-email">E-mail</label>
+                    <input class="order-form__input" id="order-email" name="email" type="email" autocomplete="email" required>
+                </div>
+                <div class="order-form__field">
+                    <label class="order-form__label" for="order-phone">Телефон</label>
+                    <input class="order-form__input" id="order-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (900) 000-00-00" pattern="\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}" aria-describedby="phone-hint" required>
+                    <small id="phone-hint">Формат: +7 (900) 000-00-00</small>
+                </div>
+                <div class="order-form__field">
+                    <label class="order-form__label" for="order-date">Дата связи</label>
+                    <input class="order-form__input" id="order-date" name="date" type="date">
+                </div>
+                <div class="order-form__field">
+                    <label class="order-form__label" for="order-topic">Тема заявки</label>
+                    <select class="order-form__select" id="order-topic" name="topic" required>
+                        <option value="">Выберите тему</option>
+                        <option value="product">Заказ товара</option>
+                        <option value="consultation">Консультация</option>
+                        <option value="delivery">Доставка</option>
+                    </select>
+                </div>
+                <div class="order-form__field">
+                    <label class="order-form__label" for="order-comment">Комментарий</label>
+                    <textarea class="order-form__textarea" id="order-comment" name="comment" rows="3"></textarea>
+                </div>
+                <div class="order-form__field">
+                    <label for="order-agreement"><input id="order-agreement" name="agreement" type="checkbox" required> Я согласен на обработку данных</label>
                 </div>
                 <div class="order-form__actions">
-                    <button class="button button--primary" type="submit">Отправить</button>
+                    
+                    <button class="button button--primary" type="submit">Отправить заявку</button>
                 </div>
             </form>
+            <p class="success-message" id="success-message" role="status" hidden>Форма успешно заполнена! Это демонстрационная заявка; данные не отправляются на сервер.</p>
         </section>
     </main>
 
